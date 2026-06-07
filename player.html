@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8" />
+      <title>Відео плеєр</title>
+      <style>
+         video {
+            width: 100%;
+            max-height: 70vh;
+            background: #000;
+         }
+         h2 {
+            color: #333;
+            font-family: Arial, sans-serif;
+            margin: 0px;
+            text-align: center;
+         }
+      </style>
+   </head>
+   <body>
+      <h2 id="videoTitle">Відео плеєр</h2>
+      <video controls>
+         <source id="videoSource" src="" type="video/mp4" />
+      </video>
+
+      <script>
+         const urlParams = new URLSearchParams(window.location.search)
+         const fileName = urlParams.get('file')
+
+         if (fileName) {
+            document.getElementById('videoTitle').textContent = `${fileName}`
+            document.getElementById('videoSource').src = `/video?file=${encodeURIComponent(fileName)}`
+
+            // Перезавантажуємо відео після зміни src
+            document.querySelector('video').load()
+         } else {
+            document.getElementById('videoTitle').textContent = 'Файл не знайдено'
+         }
+      </script>
+   </body>
+</html>

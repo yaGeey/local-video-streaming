@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8" />
+      <title>Список відео</title>
+      <link rel="stylesheet" href="styles.css" />
+   </head>
+   <body>
+      <div id="content"></div>
+   </body>
+   <script>
+      fetch('/files')
+         .then((res) => res.json())
+         .then((files) => {
+            const contentDiv = document.getElementById('content')
+            const videoExtensions = ['.mp4', '.avi', '.mkv', '.mov', '.wmv', '.flv', '.webm', '.m4v']
+            const videoFiles = files.filter((file) => videoExtensions.some((ext) => file.toLowerCase().endsWith(ext)))
+
+            videoFiles.forEach((file) => {
+               const link = document.createElement('a')
+               link.href = `/player?file=${encodeURIComponent(file)}`
+               link.innerText = file
+               contentDiv.appendChild(link)
+            })
+         })
+   </script>
+</html>
